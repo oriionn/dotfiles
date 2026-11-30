@@ -18,8 +18,10 @@
         enable = true;
         onBoot = "start";
         onShutdown = "shutdown";
+        allowedBridges = [ "virbr0" ];
     };
     programs.virt-manager.enable = true;
+    networking.firewall.trustedInterfaces = [ "virbr0" ];
 
     # Waydroid
     virtualisation.waydroid = {

@@ -10,6 +10,10 @@
                 sha256 = lib.fileContents ../../../flatpaks/hytale/sha256.txt;
             }
             "org.vinegarhq.Sober"
+            {
+                flatpakref = "https://release.silverbullet.md/flatpak/silverbullet.flatpakref";
+                sha256 = lib.fileContents ../../../flatpaks/silverbullet.sha256.txt;
+            }
         ];
         uninstallUnmanaged = true;
     };

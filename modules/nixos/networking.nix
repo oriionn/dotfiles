@@ -54,4 +54,9 @@
             return "DIRECT";
         }
     '';
+
+    # Custom Hosts
+    networking.hosts = {
+        "192.168.122.10" = [ "yunohost.local" "linkstack.local" ];
+    };
 }

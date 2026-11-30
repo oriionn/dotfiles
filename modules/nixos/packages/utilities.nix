@@ -20,5 +20,8 @@
         gh
         bubblewrap
         hyperfine
+        typst
+        pandoc
+        wtype
     ];
 }
