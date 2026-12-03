@@ -59,4 +59,22 @@
     networking.hosts = {
         "192.168.122.10" = [ "yunohost.local" "linkstack.local" ];
     };
+
+    # DNS over TLS blacklist
+    networking.networkmanager.dispatcherScripts = [
+        {
+            type = "basic";
+            source = pkgs.writeShellScript "eduroam-dns" ''
+                # $1 = interface, $2 = action
+                [ "$CONNECTION_ID" = "eduroam" ] || exit 0
+
+                case "$2" in
+                    up|dhcp4-change|dhcp6-change|dns-change)
+                        ${pkgs.systemd}/bin/resolvectl dnsovertls "$1" no
+                        ${pkgs.systemd}/bin/resolvectl default-route "$1" false
+                        ;;
+                esac
+            '';
+        }
+    ];
 }
